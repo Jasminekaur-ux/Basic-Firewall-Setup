@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Firewall Setup (Interactive Demo)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Basic Firewall Setup (Interactive Demo)</h1>
+      <p class="intro">
+        A <strong>firewall</strong> is like a security guard for your computer or server. It decides which network traffic (data coming from the Internet) is allowed in and which is blocked. In this demo, you control the firewall by allowing or blocking different services (each uses a specific port number).
+      </p>
+    </header>
+
+    <!-- Info box: default deny idea -->
+    <div class="info-box">
+      <strong>💡 Firewall idea:</strong> A safe approach is <em>"default deny"</em> — block everything by default, then allow only the specific ports (services) you need. Here you choose which services to allow or block.
+    </div>
+
+    <main>
+      <!-- Services section with toggles -->
+      <section class="card services-section">
+        <h2>Services (ports)</h2>
+        <p class="section-hint">Turn each service <strong>Allow</strong> or <strong>Block</strong>. The diagram and summary below will update.</p>
+
+        <ul class="services-list">
+          <li class="service-item" data-service="http">
+            <div class="service-info">
+              <div class="service-label-wrap">
+                <label for="toggle-http">
+                  <span class="service-name">HTTP</span>
+                  <span class="service-port">(port 80)</span>
+                </label>
+                <span class="service-tooltip" title="HTTP (port 80): normal web traffic, unencrypted">ℹ️</span>
+              </div>
+              <span class="service-desc">Normal web traffic (unencrypted)</span>
+            </div>
+            <div class="toggle-wrap">
+              <span class="toggle-label block-label">Block</span>
+              <input type="checkbox" id="toggle-http" class="service-toggle" aria-label="Allow or block HTTP">
+              <span class="toggle-label allow-label">Allow</span>
+            </div>
+          </li>
+
+          <li class="service-item" data-service="https">
+            <div class="service-info">
+              <div class="service-label-wrap">
+                <label for="toggle-https">
+                  <span class="service-name">HTTPS</span>
+                  <span class="service-port">(port 443)</span>
+                </label>
+                <span class="service-tooltip" title="HTTPS (port 443): secure web traffic, encrypted">ℹ️</span>
+              </div>
+              <span class="service-desc">Secure web traffic (encrypted)</span>
+            </div>
+            <div class="toggle-wrap">
+              <span class="toggle-label block-label">Block</span>
+              <input type="checkbox" id="toggle-https" class="service-toggle" aria-label="Allow or block HTTPS">
+              <span class="toggle-label allow-label">Allow</span>
+            </div>
+          </li>
+
+          <li class="service-item" data-service="ssh">
+            <div class="service-info">
+              <div class="service-label-wrap">
+                <label for="toggle-ssh">
+                  <span class="service-name">SSH</span>
+                  <span class="service-port">(port 22)</span>
+                </label>
+                <span class="service-tooltip" title="SSH (port 22): secure remote login to a server">ℹ️</span>
+              </div>
+              <span class="service-desc">Secure remote login to a server</span>
+            </div>
+            <div class="toggle-wrap">
+              <span class="toggle-label block-label">Block</span>
+              <input type="checkbox" id="toggle-ssh" class="service-toggle" aria-label="Allow or block SSH">
+              <span class="toggle-label allow-label">Allow</span>
+            </div>
+          </li>
+
+          <li class="service-item" data-service="ftp">
+            <div class="service-info">
+              <div class="service-label-wrap">
+                <label for="toggle-ftp">
+                  <span class="service-name">FTP</span>
+                  <span class="service-port">(port 21)</span>
+                </label>
+                <span class="service-tooltip" title="FTP (port 21): file transfer, unencrypted">ℹ️</span>
+              </div>
+              <span class="service-desc">File transfer (unencrypted)</span>
+            </div>
+            <div class="toggle-wrap">
+              <span class="toggle-label block-label">Block</span>
+              <input type="checkbox" id="toggle-ftp" class="service-toggle" aria-label="Allow or block FTP">
+              <span class="toggle-label allow-label">Allow</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Network diagram -->
+      <section class="card diagram-section">
+        <h2>Network diagram</h2>
+        <p class="section-hint">Traffic flows: Internet → Firewall → Your computer. Green = allowed, red = blocked.</p>
+
+        <div class="diagram">
+          <div class="diagram-boxes">
+            <div class="diagram-box" id="box-internet">
+              <span class="box-label">Internet</span>
+            </div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box" id="box-firewall">
+              <span class="box-label">Firewall</span>
+            </div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-box" id="box-computer">
+              <span class="box-label">My Computer / Server</span>
+            </div>
+          </div>
+          <div class="diagram-connections" id="diagram-connections">
+            <div class="conn-row" id="conn-http" data-service="http">
+              <span class="conn-service-name">HTTP</span>
+              <span class="conn-line blocked" id="line-http" title="Blocked"></span>
+              <span class="conn-status blocked" id="status-http">✗ Blocked</span>
+            </div>
+            <div class="conn-row" id="conn-https" data-service="https">
+              <span class="conn-service-name">HTTPS</span>
+              <span class="conn-line blocked" id="line-https" title="Blocked"></span>
+              <span class="conn-status blocked" id="status-https">✗ Blocked</span>
+            </div>
+            <div class="conn-row" id="conn-ssh" data-service="ssh">
+              <span class="conn-service-name">SSH</span>
+              <span class="conn-line blocked" id="line-ssh" title="Blocked"></span>
+              <span class="conn-status blocked" id="status-ssh">✗ Blocked</span>
+            </div>
+            <div class="conn-row" id="conn-ftp" data-service="ftp">
+              <span class="conn-service-name">FTP</span>
+              <span class="conn-line blocked" id="line-ftp" title="Blocked"></span>
+              <span class="conn-status blocked" id="status-ftp">✗ Blocked</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary result -->
+      <section class="card summary-section">
+        <h2>Summary</h2>
+        <div class="summary-output" id="summary-output">
+          <p><strong>Allowed:</strong> <span id="allowed-list">(none)</span></p>
+          <p><strong>Blocked:</strong> <span id="blocked-list">HTTP, HTTPS, SSH, FTP</span></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

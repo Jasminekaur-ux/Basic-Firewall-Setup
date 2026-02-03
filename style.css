@@ -1,0 +1,300 @@
+/* ============================================
+   Basic Firewall Setup - Styles
+   Simple, clean layout with flexbox
+   ============================================ */
+
+/* Reset and base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  margin: 0;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem 0;
+  color: #1e293b;
+}
+
+.intro {
+  margin: 0;
+  font-size: 1rem;
+  color: #475569;
+}
+
+/* Info box */
+.info-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #1e40af;
+}
+
+/* Card-style sections */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem 0;
+  color: #1e293b;
+}
+
+.section-hint {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* Services list */
+.services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.service-item:last-child {
+  border-bottom: none;
+}
+
+.service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.service-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.service-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.service-name {
+  font-weight: 600;
+}
+
+.service-port {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.service-tooltip {
+  cursor: help;
+  font-size: 0.85rem;
+}
+
+/* Toggle (checkbox styled as switch) */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-label {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.allow-label { color: #15803d; }
+.block-label { color: #991b1b; }
+
+.service-toggle {
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  background: #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.service-toggle::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.service-toggle:checked {
+  background: #22c55e;
+}
+
+.service-toggle:checked::before {
+  transform: translateX(20px);
+}
+
+.service-toggle:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Diagram */
+.diagram {
+  margin-top: 0.5rem;
+}
+
+.diagram-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.diagram-box {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  min-width: 120px;
+  text-align: center;
+}
+
+.box-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.diagram-arrow {
+  font-size: 1.25rem;
+  color: #94a3b8;
+}
+
+/* Connection rows (one per service) */
+.diagram-connections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.conn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.conn-service-name {
+  width: 52px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.conn-line {
+  flex: 1;
+  height: 10px;
+  border-radius: 4px;
+  max-width: 200px;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.conn-line.allowed {
+  background: #22c55e;
+  opacity: 1;
+}
+
+.conn-line.blocked {
+  background: #fecaca;
+  opacity: 0.7;
+}
+
+.conn-status {
+  font-size: 0.85rem;
+  min-width: 75px;
+}
+
+.conn-status.allowed {
+  color: #15803d;
+  font-weight: 500;
+}
+
+.conn-status.blocked {
+  color: #991b1b;
+}
+
+/* Summary section */
+.summary-output {
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+.summary-output p {
+  margin: 0.35rem 0;
+}
+
+#allowed-list {
+  color: #15803d;
+}
+
+#blocked-list {
+  color: #991b1b;
+}
+
+/* Responsive: stack diagram boxes on small screens */
+@media (max-width: 500px) {
+  .diagram-boxes {
+    flex-direction: column;
+  }
+
+  .diagram-arrow {
+    transform: rotate(90deg);
+  }
+
+  .service-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
